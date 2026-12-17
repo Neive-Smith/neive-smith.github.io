@@ -289,12 +289,16 @@ const CONFIG = {
 
       submit.disabled = true;
       const btnLabel = $(".label", submit); const original = btnLabel.textContent; btnLabel.textContent = "Sending…";
+      const controller = "AbortController" in window ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 25000) : null; // never leave the button stuck
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.formEmail)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(data),
+          signal: controller ? controller.signal : undefined,
         });
+        clearTimeout(timer);
         const json = await res.json().catch(() => ({}));
         if (res.ok && (json.success === true || json.success === "true")) {
           form.hidden = true;
