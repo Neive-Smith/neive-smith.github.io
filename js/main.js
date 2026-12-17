@@ -5,7 +5,7 @@
 const CONFIG = {
   // Paste your full Instagram profile URL between the quotes, e.g. "https://www.instagram.com/studioskye"
   // While this is empty, the site shows a clearly marked placeholder instead of a broken link.
-  instagram: "",
+  instagram: "https://www.instagram.com/studioskyecreative/",
   // Where enquiry form submissions are delivered (via FormSubmit — see README.md to activate).
   formEmail: "NeiveSkye@outlook.com",
 };
